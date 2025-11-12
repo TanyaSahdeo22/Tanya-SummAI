@@ -1,0 +1,266 @@
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: system-ui, sans-serif;
+  background: #fafafa;
+}
+
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
+  position: relative;
+  z-index: 100;
+}
+
+.topbar h3 {
+  margin: 0;
+  font-weight: 600;
+  color: #111827;
+}
+
+.tag {
+  background: #eef;
+  padding: 4px 10px;
+  border-radius: 8px;
+  margin-left: auto;
+  font-size: 13px;
+  color: #111;
+  transition: background 0.2s ease;
+}
+
+.tag:hover {
+  background: #dde5ff;
+}
+
+.online-users {
+  display: flex;
+  gap: 6px;
+  margin-left: 16px;
+}
+
+/* Main Layout */
+.layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  border-right: 1px solid #eee;
+  padding: 12px;
+  background: #f9fafb;
+  overflow-y: auto;
+}
+
+.create-file {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #ddd;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background: #fff;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.file-item:hover {
+  border-color: #999;
+  background: #f5f5f5;
+}
+
+.canvas-container {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+}
+
+#canvas {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background-color: #fff;
+  cursor: default;
+}
+
+.djs-palette {
+  position: absolute !important;
+  top: 20px !important;
+  left: 20px !important;
+  z-index: 1000 !important;
+}
+
+.djs-context-pad {
+  z-index: 1001 !important;
+}
+
+/* Lock Overlay */
+.lock-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  z-index: 1200;
+  font-weight: bold;
+  animation: fadeIn 0.3s ease;
+  pointer-events: auto;
+  color: #111827;
+}
+
+.button {
+  padding: 8px 12px;
+  background: #111827;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.button:hover:not(:disabled) {
+  background: #333;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button.ghost {
+  background: transparent;
+  color: black;
+  border: 1px solid #ddd;
+}
+
+.button.ghost:hover:not(:disabled) {
+  background: #f5f5f5;
+  border-color: #999;
+}
+
+.lock-btn,
+.unlock-btn {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 1500;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+/* Request Lock button style */
+.lock-btn {
+  background: #2e7d32;
+  color: white;
+}
+
+.lock-btn:hover {
+  background: #1b5e20;
+  transform: translateY(-2px);
+}
+
+/* Release Lock button style */
+.unlock-btn {
+  background: #fff;
+  color: #d32f2f;
+  border: 1px solid #d32f2f;
+}
+
+.unlock-btn:hover {
+  background: #d32f2f;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.input {
+  padding: 8px;
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin: 5px 0;
+  transition: border-color 0.2s ease;
+}
+.input:focus {
+  outline: none;
+  border-color: #4f46e5;
+}
+
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.2s ease;
+}
+
+.dialog {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  width: 320px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
